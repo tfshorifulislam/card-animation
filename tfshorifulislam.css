@@ -1,75 +1,59 @@
-body {
+body{
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: #e8e8e8;
+    background-color: #0f172a;
     margin: 0;
 }
 
-.card {
+.card{
     position: relative;
-    width: 200px;
-    height: 250px;
-    border-radius: 14px;
-    z-index: 1111;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 240px;
+    height: 280px;
+    border-radius: 16px;
     overflow: hidden;
-    text-align: center;
 }
 
-.bg {
+.bg{
     position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 190px;
-    height: 240px;
-    z-index: 10;
-    background: rgba(255, 255, 255, 0.9);
-    border-radius: 10px;
-    overflow: hidden;
-    outline: 2px solid white;
+    top: 8px;
+    left: 8px;
+    width: calc(100% - 16px);
+    height: calc(100% - 16px);
+    z-index: 2;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border-radius: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
-    
 }
 
-.animate {
+.bg h2{
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: rgb(255, 255, 255,0.05);
+    backdrop-filter: blur(5px);
+    z-index: 3;
+}
+
+.animate{
     position: absolute;
     top: 50%;
     left: 50%;
-    width: 150px;
-    height: 150px;
+    width: 180px;
+    height: 180px;
     border-radius: 50%;
-    background-color: #ff0000;
+    background: #00a0fd;
     filter: blur(12px);
-    animation: ani 5s infinite linear;
+    animation: move 6s infinite linear;
 }
 
-@keyframes ani {
-    0% {
-        transform: translate(-50%, -50%) translate(-60px, -60px);
-    }
-
-    25% {
-        transform: translate(-50%, -50%) translate(60px, 60px);
-    }
-
-    50% {
-        transform: translate(-50%, -50%) translate(60px, 60px);
-    }
-
-    75% {
-        transform: translate(-50%, -50%) translate(-60px, 60px);
-    }
-
-    100% {
-        transform: translate(-50%, -50%) translate(-60px, -60px);
-    }
-
-
-
+@keyframes move {
+    0%{transform: translate(-50%, -50%) translate(-80px , -80px);}
+    25%{transform: translate(-50%, -50%) translate(80px, -80px);}
+    50%{transform: translate(-50%, -50%) translate(80px, 80px);}
+    75%{transform: translate(-50%, -50%) translate(-80px, 80px);}
+    100%{transform: translate(-50%, -50%) translate(-80px, -80px);}
 }
